@@ -72,6 +72,7 @@ service CasoService {
     // Mecanismo novo (sem equivalente no legado) - cliente ELEVADORES ATLAS
     // SCHINDLER (id_cliente 8489 / id_grupo 5613).
     rpc importarMecanismoAtlasSchindler (ImportarMecanismoAtlasSchindlerRequest) returns (ServiceResponseImportarMecanismoAtlasSchindler) {}
+    rpc importarMecanismoBaixaAtlas (ImportarMecanismoBaixaAtlasRequest) returns (ServiceResponseImportarMecanismoBaixaAtlas) {}
     // Mecanismo EMBRAPORT (DP World) - arquivo XLSX; substitui o antigo CSV que
     // passava pelo importarMecanismoPadrao. O cliente (grupo 5591) vem da tela.
     rpc importarMecanismoEmbraport (ImportarMecanismoEmbraportRequest) returns (ServiceResponseImportarMecanismoEmbraport) {}
@@ -3056,6 +3057,28 @@ message ImportarMecanismoAtlasSchindlerRequest {
 }
 
 message ServiceResponseImportarMecanismoAtlasSchindler {
+    int32 status = 1;
+    string message = 2;
+    repeated ResultadoImportacaoLegadoData data = 3;
+    string error = 4;
+}
+
+// Mecanismo BAIXA ATLAS (cliente 8489): titulos compensados no SAP sao movidos
+// para um caso COMPENSADO SAP do mesmo devedor.
+message LinhaImportacaoBaixaAtlasData {
+    int32 idCaso = 1;          // coluna "Caso"
+    string deDoc = 2;          // coluna "Identificação do Título"
+    string dtCompensacao = 3;  // coluna "Data de compensação (SAP)"
+}
+
+message ImportarMecanismoBaixaAtlasRequest {
+    repeated LinhaImportacaoBaixaAtlasData linhas = 1;
+    int32 idUsuaOper = 2;
+    int32 idArquivoImportacao = 3;
+    string nomeArquivo = 4;
+}
+
+message ServiceResponseImportarMecanismoBaixaAtlas {
     int32 status = 1;
     string message = 2;
     repeated ResultadoImportacaoLegadoData data = 3;
