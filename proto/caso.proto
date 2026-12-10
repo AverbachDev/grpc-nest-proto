@@ -80,6 +80,7 @@ service CasoService {
     // (reaproveita LinhaImportacaoPadraoData), mas o cliente (8460 DP WORLD /
     // 8461 EMBRAPORT - grupo 5591) vem da combo da tela, nao da coluna 0 do arquivo.
     rpc importarMecanismoEmbraportAtivo (ImportarMecanismoEmbraportAtivoRequest) returns (ServiceResponseImportarMecanismoEmbraportAtivo) {}
+    rpc importarMecanismoLappAtivo (ImportarMecanismoLappAtivoRequest) returns (ServiceResponseImportarMecanismoLappAtivo) {}
     // Progresso em memoria (no-op cross-instancia) da importacao em
     // andamento - usecase atualiza a cada 50 linhas processadas, front faz
     // polling enquanto a chamada sincrona principal (importarMecanismo*)
@@ -3021,6 +3022,8 @@ message LinhaImportacaoPadraoData {
     string deDddContato = 30;
     string deTelefoneContato = 31;
     string deEmailContato = 32;
+    // Nome do contato (LAPP - Ativo: coluna "NOME/CNPJ CREDOR OU REPRESENTANTE").
+    string nmContato = 33;
 }
 
 // Mecanismo ELEVADORES ATLAS SCHINDLER: colunas cruas do arquivo (so as
@@ -3128,6 +3131,23 @@ message ImportarMecanismoEmbraportAtivoRequest {
 }
 
 message ServiceResponseImportarMecanismoEmbraportAtivo {
+    int32 status = 1;
+    string message = 2;
+    repeated ResultadoImportacaoLegadoData data = 3;
+    string error = 4;
+}
+
+// Mecanismo "LAPP - Ativo": planilha XLSX no layout padrao (27 colunas) + NOTA FISCAL e PARCELA.
+// O cliente e fixo (8511 LAPP BRASIL LTDA (COBRANCA ATIVA)), vem da tela e e conferido no usecase.
+message ImportarMecanismoLappAtivoRequest {
+    repeated LinhaImportacaoPadraoData linhas = 1;
+    int32 idUsuaOper = 2;
+    int32 idArquivoImportacao = 3;
+    string nomeArquivo = 4;
+    int32 idCliente = 5;
+}
+
+message ServiceResponseImportarMecanismoLappAtivo {
     int32 status = 1;
     string message = 2;
     repeated ResultadoImportacaoLegadoData data = 3;
