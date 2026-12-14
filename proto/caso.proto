@@ -3137,7 +3137,7 @@ message ServiceResponseImportarMecanismoEmbraportAtivo {
     string error = 4;
 }
 
-// Mecanismo "LAPP - Ativo": planilha XLSX no layout padrao (27 colunas) + NOTA FISCAL e PARCELA.
+// Mecanismo "LAPP - Ativo": planilha XLSX no layout padrao (27 colunas).
 // O cliente e fixo (8511 LAPP BRASIL LTDA (COBRANCA ATIVA)), vem da tela e e conferido no usecase.
 message ImportarMecanismoLappAtivoRequest {
     repeated LinhaImportacaoPadraoData linhas = 1;
