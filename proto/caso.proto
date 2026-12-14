@@ -3145,6 +3145,8 @@ message ImportarMecanismoLappAtivoRequest {
     int32 idArquivoImportacao = 3;
     string nomeArquivo = 4;
     int32 idCliente = 5;
+    // Autoriza a baixa quando mais da metade dos titulos em aberto nao veio no arquivo.
+    bool confirmarBaixaEmMassa = 6;
 }
 
 message ServiceResponseImportarMecanismoLappAtivo {
@@ -3468,6 +3470,8 @@ message ServiceResponseListTitulosEmailMassa {
 
 message VerificarProntidaoEmailMassaRequest {
     int32 idContrato = 1;
+    // Opcional: quando informado, a resposta diz se o arquivo do dia deste cliente foi processado.
+    int32 idClienteArquivo = 2;
 }
 
 message ProntidaoEmailMassaData {
@@ -3475,6 +3479,8 @@ message ProntidaoEmailMassaData {
     bool importacaoHoje = 1;
     // Existe baixa de pagamento de titulo do contrato registrada hoje.
     bool baixaHoje = 2;
+    // Arquivo de importacao do dia processado ate o fim, com a baixa dos titulos ausentes (LAPP).
+    bool arquivoDoDiaProcessado = 3;
 }
 
 message ServiceResponseProntidaoEmailMassa {
