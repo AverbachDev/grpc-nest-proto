@@ -63,6 +63,8 @@ service CasoService {
     rpc importar4Bio (Importar4BioRequest) returns (ServiceResponseImportar4Bio) {}
     // 4BIO via Receiv: historicos candidatos a ocorrencia (so consulta).
     rpc listarHistoricos4Bio (ListarHistoricos4BioRequest) returns (ServiceResponseListarHistoricos4Bio) {}
+    // 4BIO via Receiv: acordos em aberto dos casos dos titulos que sairam da carteira (so consulta).
+    rpc consultarAcordosTitulos4Bio (ConsultarAcordosTitulos4BioRequest) returns (ServiceResponseConsultarAcordosTitulos4Bio) {}
     rpc importarMecanismoIllycaffe (ImportarMecanismoIllycaffeRequest) returns (ServiceResponseImportarMecanismoIllycaffe) {}
     rpc importarMecanismoIllycaffeBaixa (ImportarMecanismoIllycaffeBaixaRequest) returns (ServiceResponseImportarMecanismoIllycaffeBaixa) {}
     // Mecanismo novo (sem equivalente no legado) - escrituracao de RD em lote
@@ -3182,6 +3184,30 @@ message ServiceResponseSimularImportacao4Bio {
     int32 status = 1;
     string message = 2;
     repeated ResultadoSimulacao4BioData data = 3;
+    string error = 4;
+}
+
+message ConsultarAcordosTitulos4BioRequest {
+    repeated LinhaSimulacao4BioData linhas = 1; // idCliente nao e usado: procura em idsClientesGrupo
+    repeated int32 idsClientesGrupo = 2;
+}
+
+message AcordoTitulo4BioData {
+    string codTitulo = 1;
+    bool encontrado = 2; // achou o titulo no SGA (pelo registro ou por CNPJ + documento)
+    int32 idCaso = 3;
+    string statusCobranca = 4;
+    int32 acordosAbertos = 5;
+    int32 parcelasAbertas = 6; // parcelas do caso sem pagamento
+    double valorAberto = 7;
+    string menorVencimento = 8; // YYYY-MM-DD
+    int32 parcelasDoTitulo = 9; // das abertas, quantas sao deste titulo (acordo por titulos)
+}
+
+message ServiceResponseConsultarAcordosTitulos4Bio {
+    int32 status = 1;
+    string message = 2;
+    repeated AcordoTitulo4BioData data = 3;
     string error = 4;
 }
 
